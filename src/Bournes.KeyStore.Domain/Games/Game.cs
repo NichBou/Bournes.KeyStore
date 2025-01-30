@@ -8,7 +8,7 @@ namespace Bournes.KeyStore.Games;
 public class Game : Entity<Guid>, IHasCreationTime, IHasModificationTime
 {
     public const int MaxNameLength = 30;
-    public const int MaxDescriptionLength = 200;
+    public const int MaxDescriptionLength = 10000;
     public const int MaxDeveloperLength = 50;
     public const int MaxPublisherLength = 50;
     

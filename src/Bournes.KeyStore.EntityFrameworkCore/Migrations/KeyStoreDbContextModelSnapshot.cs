@@ -60,8 +60,8 @@ namespace Bournes.KeyStore.Migrations
                         .HasColumnName("CreationTime");
 
                     b.Property<string>("Description")
-                        .HasMaxLength(200)
-                        .HasColumnType("nvarchar(200)");
+                        .HasMaxLength(10000)
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Developer")
                         .IsRequired()
