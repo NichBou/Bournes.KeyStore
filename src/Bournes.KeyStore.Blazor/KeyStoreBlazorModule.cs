@@ -20,6 +20,7 @@ using Bournes.KeyStore.EntityFrameworkCore;
 using Bournes.KeyStore.Localization;
 using Bournes.KeyStore.MultiTenancy;
 using Microsoft.OpenApi.Models;
+using Radzen;
 using Volo.Abp;
 using Volo.Abp.Account.Web;
 using Volo.Abp.AspNetCore.Components.Web;
@@ -156,6 +157,8 @@ public class KeyStoreBlazorModule : AbpModule
         ConfigureBlazorise(context);
         ConfigureRouter(context);
         ConfigureMenu(context);
+
+        context.Services.AddRadzenComponents();
     }
     
     private void ConfigureAuthentication(ServiceConfigurationContext context)

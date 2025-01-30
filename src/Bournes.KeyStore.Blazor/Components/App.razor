@@ -17,6 +17,7 @@
     <base href="/" />
     
     <AbpStyles BundleName="@BlazorLeptonXLiteThemeBundles.Styles.Global" />
+    <RadzenTheme Theme="material" @rendermode="InteractiveServer"></RadzenTheme>
     
     <HeadOutlet @rendermode="InteractiveServer" />
 
@@ -42,6 +43,6 @@
     <AbpScripts BundleName="@BlazorLeptonXLiteThemeBundles.Scripts.Global" />
 
     <script src="_framework/blazor.web.js"></script>
-
+    <script src="_content/Radzen.Blazor/Radzen.Blazor.js?v=@(typeof(Radzen.Colors).Assembly.GetName().Version)"></script>
 </body>
 </html>
