@@ -99,11 +99,10 @@ namespace Bournes.KeyStore.Migrations
                         .HasMaxLength(200)
                         .HasColumnType("nvarchar(200)");
 
-                    b.Property<Guid?>("GameId")
+                    b.Property<Guid>("GameId")
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<string>("Name")
-                        .IsRequired()
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)");
 
@@ -2134,7 +2133,9 @@ namespace Bournes.KeyStore.Migrations
                 {
                     b.HasOne("Bournes.KeyStore.Games.Game", null)
                         .WithMany("Versions")
-                        .HasForeignKey("GameId");
+                        .HasForeignKey("GameId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("Bournes.KeyStore.Games.Genre", b =>

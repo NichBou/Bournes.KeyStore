@@ -31,13 +31,13 @@ public class KeyStoreDbContext(DbContextOptions<KeyStoreDbContext> options) :
     IIdentityDbContext
 {
     /* Add DbSet properties for your Aggregate Roots / Entities here. */
-    DbSet<Game> Games { get; set; }
-    DbSet<GameVersion> GameVersions { get; set; }
-    DbSet<Genre> Genres { get; set; }
-    DbSet<GameKey> GameKeys { get; set; }
-    DbSet<Platform> Platforms { get; set; }
-    DbSet<Price> Prices { get; set; }
-    DbSet<Transaction> Transactions { get; set; }
+    public DbSet<Game> Games { get; set; }
+    public DbSet<GameVersion> GameVersions { get; set; }
+    public DbSet<Genre> Genres { get; set; }
+    public DbSet<GameKey> GameKeys { get; set; }
+    public DbSet<Platform> Platforms { get; set; }
+    public DbSet<Price> Prices { get; set; }
+    public DbSet<Transaction> Transactions { get; set; }
 
     #region Entities from the modules
 
@@ -106,7 +106,7 @@ public class KeyStoreDbContext(DbContextOptions<KeyStoreDbContext> options) :
 
             entity.Property(x => x.Name)
                 .HasMaxLength(GameVersion.MaxNameLength)
-                .IsRequired();
+                .IsRequired(false);
 
             entity.Property(x => x.Description)
                 .HasMaxLength(GameVersion.MaxDescriptionLength)
