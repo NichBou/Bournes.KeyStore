@@ -141,7 +141,9 @@ public class KeyStoreDbContext(DbContextOptions<KeyStoreDbContext> options) :
             entity.ToTable(KeyStoreConsts.DbTablePrefix + "Prices", KeyStoreConsts.DbSchema);
             entity.ConfigureByConvention();
 
-            entity.Property(x => x.Value).IsRequired();
+            entity.Property(x => x.Value)
+                .HasPrecision(8,2)
+                .IsRequired();
             entity.Property(x => x.ExpiryDate).IsRequired(false);
 
             entity.HasOne<GameVersion>()
