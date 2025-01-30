@@ -1,6 +1,9 @@
-﻿namespace Bournes.KeyStore.Platforms;
+﻿using System;
+using Volo.Abp.Domain.Entities;
 
-public class Platform
+namespace Bournes.KeyStore.Platforms;
+
+public class Platform : Entity<Guid>
 {
     /*
     Steam

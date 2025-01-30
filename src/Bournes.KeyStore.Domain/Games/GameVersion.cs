@@ -1,6 +1,9 @@
-﻿namespace Bournes.KeyStore.Games;
+﻿using System;
+using Volo.Abp.Domain.Entities;
 
-public class GameVersion
+namespace Bournes.KeyStore.Games;
+
+public class GameVersion : Entity<Guid>
 {
     public const int MaxNameLength = 100;
     public const int MaxDescriptionLength = 200;

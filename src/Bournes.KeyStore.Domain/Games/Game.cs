@@ -18,8 +18,8 @@ public class Game : Entity<Guid>, IHasCreationTime, IHasModificationTime
     public string Developer { get; set; }
     public string Publisher { get; set; }
     
-    public Requirements MinimumRequirements { get; set; }
-    public Requirements RecommendedRequirements { get; set; }
+    public Requirements? MinimumRequirements { get; set; }
+    public Requirements? RecommendedRequirements { get; set; }
     
     public DateTime ReleaseDate { get; set; }
 
