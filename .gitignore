@@ -397,4 +397,27 @@ FodyWeavers.xsd
 *.msp
 
 # JetBrains Rider
+**/.idea/
 *.sln.iml
+
+# ABP Studio
+**/.abpstudio/
+
+# KeyStore
+src/Bournes.KeyStore.Web/Logs/*
+src/Bournes.KeyStore.Web.Host/Logs/*
+src/Bournes.KeyStore.Web.Public/Logs/*
+src/Bournes.KeyStore.Web.Public.Host/Logs/*
+src/Bournes.KeyStore.AuthServer/Logs/*
+src/Bournes.KeyStore.HttpApi.Host/Logs/*
+src/Bournes.KeyStore.HttpApi.HostWithIds/Logs/*
+src/Bournes.KeyStore.DbMigrator/Logs/*
+src/Bournes.KeyStore.Blazor/Logs/*
+src/Bournes.KeyStore.Blazor.Tiered/Logs/*
+
+# Use abp install-libs to restore.
+**/wwwroot/libs/*
+
+# IdentityServer temp files
+tempkey.rsa
+tempkey.jwk
