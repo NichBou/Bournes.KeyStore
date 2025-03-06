@@ -6,12 +6,10 @@ namespace Bournes.KeyStore.Games;
 public class GameVersion : Entity<Guid>
 {
     public const int MaxNameLength = 100;
-    public const int MaxDescriptionLength = 200;
+    public const int MaxDescriptionLength = 10000;
 
-    public string? Name { get; internal set; }
-    public string? Description { get; internal set; }
-
-    public long SalesAmount { get; private set; }
+    public string? Name { get; set; }
+    public string Description { get; set; }
 
     protected GameVersion()
     {
@@ -39,16 +37,6 @@ public class GameVersion : Entity<Guid>
         GameId = gameId;
         Name = name;
         Description = description;
-    }
-
-    internal void IncrementSalesAmount(int amount)
-    {
-        SalesAmount += amount;
-    }
-
-    internal void DecrementSalesAmount(int amount)
-    {
-        SalesAmount -= amount;
     }
 
     public Guid GameId { get; set; }

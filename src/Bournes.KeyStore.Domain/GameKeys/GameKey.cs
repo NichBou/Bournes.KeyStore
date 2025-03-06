@@ -9,9 +9,20 @@ public class GameKey : Entity<Guid>, ISoftDelete
     public const int MaxKeyValueLength = 255;
     
     public string Key { get; set; }
+
+    protected GameKey() { }
+
+    public GameKey(Guid id, string key, Guid gameVersionPlatformId) : this(key, gameVersionPlatformId)
+    {
+        Id = id;
+    }
+
+    public GameKey(string key, Guid gameVersionPlatformId)
+    {
+        Key = key;
+        GameVersionPlatformId = gameVersionPlatformId;
+    }
     
-    public Guid GameVersionId { get; set; }
-    public Guid PlatformId { get; set; }
-    
+    public Guid GameVersionPlatformId { get; set; }
     public bool IsDeleted { get; }
 }

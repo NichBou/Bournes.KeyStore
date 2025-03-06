@@ -5,5 +5,6 @@ public enum PlatformCategory
     PC = 1,
     PlayStation = 2,
     Xbox = 3,
-    Nintendo = 4
+    Nintendo = 4,
+    Other = 5,
 }

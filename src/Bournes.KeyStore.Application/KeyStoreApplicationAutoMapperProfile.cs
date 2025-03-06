@@ -8,5 +8,6 @@ public class KeyStoreApplicationAutoMapperProfile : Profile
     public KeyStoreApplicationAutoMapperProfile()
     {
         CreateMap<Game, GameDto>();
+        CreateMap<Requirements, RequirementsDto>();
     }
 }

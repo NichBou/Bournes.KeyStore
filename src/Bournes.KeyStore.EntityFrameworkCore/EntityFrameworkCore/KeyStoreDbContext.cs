@@ -91,9 +91,9 @@ public class KeyStoreDbContext(DbContextOptions<KeyStoreDbContext> options) :
             entity.Property(x => x.Publisher)
                 .HasMaxLength(Game.MaxPublisherLength)
                 .IsRequired();
-
-            entity.OwnsOne(x => x.MinimumRequirements);
-            entity.OwnsOne(x => x.RecommendedRequirements);
+            
+            entity.ComplexProperty(x => x.MinimumRequirements).IsRequired();
+            entity.ComplexProperty(x => x.RecommendedRequirements).IsRequired();
 
             entity.HasMany(x => x.Versions);
             entity.HasMany(x => x.Genres);

@@ -1,0 +1,36 @@
+﻿@page "/game/{GameId:guid}"
+@using JustifyContent = Radzen.JustifyContent
+@using Orientation = Radzen.Orientation
+
+<div class="game-container px-md-5">
+    <RadzenText TextStyle="TextStyle.H3">@_game.Name</RadzenText>
+
+    <RadzenText TextStyle="TextStyle.Overline">Description</RadzenText>
+    <RadzenText TextStyle="TextStyle.Body1">@_game.Description</RadzenText>
+
+    <RadzenStack
+        Orientation="Orientation.Horizontal"
+        Gap="3rem"
+        JustifyContent="JustifyContent.SpaceBetween">
+        @if (_game.MinimumRequirements != null)
+        {
+            <div style="text-wrap: pretty;">
+                <RadzenText TextStyle="TextStyle.Overline">Minimum Requirements</RadzenText>
+
+                <RadzenText TextStyle="TextStyle.Body2">
+                    OS: @_game.MinimumRequirements.OS
+                    Processor: @_game.MinimumRequirements.Processor
+                </RadzenText>
+            </div>
+        }
+        @if (_game.RecommendedRequirements != null)
+        {
+            <div style="text-wrap: pretty;">
+                <RadzenText TextStyle="TextStyle.Overline">Recommended Requirements</RadzenText>
+
+                <RadzenText TextStyle="TextStyle.Body1">OS: @_game.RecommendedRequirements.OS</RadzenText>
+                <RadzenText TextStyle="TextStyle.Body2">Processor: @_game.RecommendedRequirements.Processor</RadzenText>
+            </div>
+        }
+    </RadzenStack>
+</div>

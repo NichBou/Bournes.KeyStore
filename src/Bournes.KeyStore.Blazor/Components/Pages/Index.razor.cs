@@ -25,6 +25,6 @@ public partial class Index
 
     private void NavigateToGame(Guid gameId)
     {
-        _navigationManager.NavigateTo($"/Game/{gameId.ToString()}");
+        _navigationManager.NavigateTo($"/game/{gameId.ToString()}");
     }
 }
